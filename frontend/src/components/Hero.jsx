@@ -11,7 +11,7 @@ const Hero = () => {
     >
       <div className="tnn-hero-glow" />
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 sm:pt-10 pb-8 sm:pb-10 relative">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr] gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.55fr_0.85fr] gap-8 lg:gap-12 items-center">
           {/* Left text */}
           <div className="tnn-reveal">
             <div
@@ -69,7 +69,7 @@ const Hero = () => {
             style={{ animationDelay: "0.15s" }}
           >
             <Link to="/article/hero" className="block group">
-              <div className="relative aspect-[5/4] lg:aspect-[4/3] w-full overflow-hidden">
+              <div className="relative aspect-[4/3] lg:aspect-square w-full max-w-[440px] mx-auto overflow-hidden">
                 {/* Magenta block accent behind image */}
                 <div className="absolute -inset-3 -z-10 bg-gradient-to-br from-[var(--tnn-magenta)]/30 to-transparent blur-2xl" />
                 <div className="absolute top-0 right-0 h-16 w-16 border-t-2 border-r-2 border-[var(--tnn-magenta)] z-10" />

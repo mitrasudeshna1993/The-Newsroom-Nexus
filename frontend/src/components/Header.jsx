@@ -20,7 +20,7 @@ const Header = () => {
             src={LOGO_URL}
             alt="The Newsroom Nexus"
             data-testid="tnn-logo-img"
-            className="h-16 sm:h-20 lg:h-24 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-20 sm:h-28 lg:h-32 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </a>
 
