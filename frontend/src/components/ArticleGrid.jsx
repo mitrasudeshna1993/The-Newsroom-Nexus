@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { ARTICLES, TRENDING } from "@/data/articles";
 
@@ -8,7 +9,7 @@ const ArticleCard = ({ a, index }) => (
     className="tnn-card group relative flex flex-col tnn-reveal"
     style={{ animationDelay: `${0.05 * index}s` }}
   >
-    <a href={`#article-${a.id}`} className="block">
+    <Link to={`/article/${a.id}`} className="block">
       <div className="relative overflow-hidden aspect-[16/10] bg-[var(--tnn-ink)] border border-[var(--tnn-line-soft)]">
         <img
           src={a.image}
@@ -60,7 +61,7 @@ const ArticleCard = ({ a, index }) => (
           </span>
         </div>
       </div>
-    </a>
+    </Link>
   </article>
 );
 
@@ -95,24 +96,24 @@ const TrendingPanel = () => (
             <div className="font-mono-kicker text-[10px] text-[var(--tnn-orange)] font-bold mb-1.5">
               {t.category}
             </div>
-            <a
-              href={`#trending-${t.id}`}
+            <Link
+              to={`/article/a${(i % 6) + 1}`}
               className="text-[15px] leading-[1.35] text-white/90 group-hover:text-[var(--tnn-magenta-hot)] transition-colors"
             >
               {t.title}
-            </a>
+            </Link>
           </div>
         </li>
       ))}
     </ol>
-    <a
-      href="#all"
+    <Link
+      to="/article/hero"
       data-testid="tnn-view-all-link"
       className="mt-8 inline-flex items-center gap-2 font-mono-kicker text-[11px] font-bold text-[var(--tnn-magenta)] hover:text-[var(--tnn-magenta-hot)] transition-colors"
     >
       View all stories
       <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
-    </a>
+    </Link>
   </aside>
 );
 

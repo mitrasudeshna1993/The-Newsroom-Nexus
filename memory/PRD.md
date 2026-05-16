@@ -21,17 +21,32 @@
 - Body font: Archivo
 - Kicker/mono font: JetBrains Mono (uppercase labels)
 
-## What's Implemented (v1 — Jan 2026)
-- **Trending Ticker bar** (`TickerBar.jsx`): scrolling marquee of breaking stories with animated pulse dot.
-- **Header** (`Header.jsx`): TNN logo (left), nav links Tech + Workplace + Newsletter + About (right), search button, Subscribe CTA, mobile hamburger menu.
-- **Hero** (`Hero.jsx`): kicker, oversized display headline ("Breaking." in magenta), dek, READ THE STORY CTA, byline + read time + date, magenta-tinted portrait with corner accents and floating "Cover · January 2026" tag.
-- **Article Grid** (`ArticleGrid.jsx`): 6 articles in responsive 1/2/3-column grid with category badges, hover scale/saturate on images, hover color shift on titles.
-- **Trending / Most Read sidebar**: sticky on desktop, 5 ranked stories with magenta outline numerals, live pulse indicator, "View all stories" CTA.
-- **Newsletter** (`Newsletter.jsx`): full-width gradient card with email input and inline success state.
-- **Footer** (`Footer.jsx`): brand block, social icons, 3 link columns, back-to-top.
-- **Mobile responsive**: hamburger menu, stacked layouts, optimized typography.
-- **Micro-interactions**: marquee animation, fade-up reveals, hover underline links, shimmer on buttons, grain overlays, pulse dots.
-- **Accessibility / Testing**: every interactive element has `data-testid`, every social/icon button has `aria-label`.
+## What's Implemented (v1.1 — Jan 2026)
+### Landing Page
+- **Trending Ticker bar**, **Header** with TNN logo + Tech/Workplace nav.
+- **Hero** (compact): now sized ~half the original — single-line headline, 5/4 image, dense byline, no longer dominates the home screen.
+- **Article Grid**: 6 cards link to `/article/:id`.
+- **Trending sidebar**: "Most Read" 1–5 links to articles.
+- **Newsletter** card and **Footer**.
+
+### Article Detail Page (`/article/:id`)
+- Reading progress bar (magenta → orange gradient, fixed at top, scroll-linked).
+- Back to The Front Page link.
+- Category pill + date kicker.
+- Massive display title + dek.
+- Byline row: author avatar (initials), author name + role, date, read time, share buttons (Twitter / LinkedIn / Copy link / Bookmark).
+- Tinted hero image (magenta or orange based on accent).
+- Editorial body: drop cap on first paragraph, sized typography (17–18px), section H2s, magenta-accented pull quotes with author attribution.
+- End rule "◆ ◆ ◆".
+- Author bio card with Follow CTA.
+- Second share row.
+- "More from The Nexus" — 3 related articles.
+- Newsletter + Footer reused.
+- Scroll-to-top on route change.
+
+### Routing
+- `/` → LandingPage
+- `/article/:id` → ArticlePage (supports `hero` and `a1`-`a6`)
 
 ## What's Mocked
 - All article data is in `/app/frontend/src/data/articles.js` (static MOCK).
