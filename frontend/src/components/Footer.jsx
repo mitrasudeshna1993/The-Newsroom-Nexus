@@ -15,7 +15,7 @@ const Footer = () => {
             <img
               src={LOGO_URL}
               alt="The Newsroom Nexus"
-              className="h-12 w-auto"
+              className="h-20 sm:h-24 w-auto"
               data-testid="tnn-footer-logo"
             />
             <p className="mt-6 max-w-sm text-[14px] text-white/65 leading-[1.6]">

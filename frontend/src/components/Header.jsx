@@ -9,7 +9,7 @@ const Header = () => {
       data-testid="tnn-header"
       className="w-full bg-[var(--tnn-black)]/85 backdrop-blur-xl border-b border-[var(--tnn-line-soft)] sticky top-0 z-50"
     >
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-4 flex items-center justify-between gap-6">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-8 py-3 sm:py-4 flex items-center justify-between gap-6">
         {/* Logo */}
         <a
           href="/"
@@ -20,7 +20,7 @@ const Header = () => {
             src={LOGO_URL}
             alt="The Newsroom Nexus"
             data-testid="tnn-logo-img"
-            className="h-10 sm:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-16 sm:h-20 lg:h-24 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </a>
 

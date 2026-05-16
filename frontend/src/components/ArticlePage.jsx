@@ -247,10 +247,10 @@ const ArticlePage = () => {
         </header>
 
         {/* Hero image */}
-        <div className="max-w-[1280px] mx-auto px-4 sm:px-8">
+        <div className="max-w-[900px] mx-auto px-4 sm:px-8">
           <div
             data-testid="tnn-article-hero-img"
-            className="relative overflow-hidden aspect-[16/9] sm:aspect-[21/9] border border-[var(--tnn-line)]"
+            className="relative overflow-hidden aspect-[16/9] border border-[var(--tnn-line)]"
           >
             <img
               src={article.image}
