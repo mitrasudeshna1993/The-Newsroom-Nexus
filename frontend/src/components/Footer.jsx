@@ -12,11 +12,17 @@ const Footer = () => {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-10">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-2">
-            <img
-              src={LOGO_URL}
-              alt="The Newsroom Nexus"
-              className="h-20 sm:h-24 w-auto"
+            <div
               data-testid="tnn-footer-logo"
+              className="h-16 sm:h-20 w-[280px] sm:w-[340px]"
+              style={{
+                backgroundImage: `url(${LOGO_URL})`,
+                backgroundSize: "auto 260%",
+                backgroundPosition: "center",
+                backgroundRepeat: "no-repeat",
+              }}
+              role="img"
+              aria-label="The Newsroom Nexus"
             />
             <p className="mt-6 max-w-sm text-[14px] text-white/65 leading-[1.6]">
               Ideas that move the world forward. Stories that create impact.

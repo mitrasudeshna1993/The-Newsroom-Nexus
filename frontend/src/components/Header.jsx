@@ -16,11 +16,17 @@ const Header = () => {
           data-testid="tnn-logo-link"
           className="flex items-center gap-3 shrink-0 group"
         >
-          <img
-            src={LOGO_URL}
-            alt="The Newsroom Nexus"
+          <div
             data-testid="tnn-logo-img"
-            className="h-20 sm:h-28 lg:h-32 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-16 sm:h-20 lg:h-24 w-[260px] sm:w-[320px] lg:w-[380px] transition-transform duration-500 group-hover:scale-[1.03]"
+            style={{
+              backgroundImage: `url(${LOGO_URL})`,
+              backgroundSize: "auto 260%",
+              backgroundPosition: "center",
+              backgroundRepeat: "no-repeat",
+            }}
+            role="img"
+            aria-label="The Newsroom Nexus"
           />
         </a>
 

@@ -1,6 +1,6 @@
 // Mock article data for The Newsroom Nexus
 export const LOGO_URL =
-  "https://customer-assets.emergentagent.com/job_media-launch-12/artifacts/zeqyxr5g_TNN%20Logo%20Final.png";
+  "https://customer-assets.emergentagent.com/job_media-launch-12/artifacts/761len50_ChatGPT%20Image%20May%2016%2C%202026%2C%2008_46_20%20PM.png";
 
 export const CATEGORIES = [
   { id: "tech", name: "Tech" },
