@@ -15,7 +15,8 @@ import TickerBar from "@/components/TickerBar";
 import Header from "@/components/Header";
 import Newsletter from "@/components/Newsletter";
 import Footer from "@/components/Footer";
-import { findArticle, ARTICLES } from "@/data/articles";
+import { ARTICLES } from "@/data/articles";
+import { useArticle } from "@/hooks/useArticles";
 
 const Block = ({ b, i }) => {
   if (b.type === "h2") {
@@ -120,11 +121,28 @@ const RelatedCard = ({ a }) => (
 
 const ArticlePage = () => {
   const { id } = useParams();
-  const article = findArticle(id);
+  const { article, source, loading } = useArticle(id);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
   }, [id]);
+
+  if (loading && !article) {
+    return (
+      <div className="min-h-screen bg-[var(--tnn-black)] text-white">
+        <TickerBar />
+        <Header />
+        <div className="max-w-[720px] mx-auto px-4 sm:px-8 py-32 text-center">
+          <div className="font-mono-kicker text-[11px] text-[var(--tnn-magenta)] font-bold mb-3">
+            Loading story…
+          </div>
+          <div className="h-1 w-40 mx-auto bg-[var(--tnn-line)] overflow-hidden">
+            <div className="h-full bg-[var(--tnn-magenta)] tnn-marquee" style={{ width: "50%" }} />
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   if (!article) return <Navigate to="/" replace />;
 
@@ -275,17 +293,25 @@ const ArticlePage = () => {
 
         {/* Body */}
         <div className="max-w-[720px] mx-auto px-4 sm:px-8 py-14 sm:py-20">
-          {article.body?.map((b, i) =>
-            i === 0 && b.type === "p" ? (
-              <p
-                key={i}
-                data-testid="tnn-article-p-0"
-                className="text-[17px] sm:text-[18px] leading-[1.7] text-[var(--tnn-bone)]/85 mb-5 first-letter:font-display first-letter:text-[64px] first-letter:leading-[0.85] first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-[var(--tnn-magenta)]"
-              >
-                {b.text}
-              </p>
-            ) : (
-              <Block key={i} b={b} i={i} />
+          {article.body_html ? (
+            <div
+              data-testid="tnn-article-wp-body"
+              className="tnn-wp-body"
+              dangerouslySetInnerHTML={{ __html: article.body_html }}
+            />
+          ) : (
+            article.body?.map((b, i) =>
+              i === 0 && b.type === "p" ? (
+                <p
+                  key={i}
+                  data-testid="tnn-article-p-0"
+                  className="text-[17px] sm:text-[18px] leading-[1.7] text-[var(--tnn-bone)]/85 mb-5 first-letter:font-display first-letter:text-[64px] first-letter:leading-[0.85] first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:text-[var(--tnn-magenta)]"
+                >
+                  {b.text}
+                </p>
+              ) : (
+                <Block key={i} b={b} i={i} />
+              )
             )
           )}
 

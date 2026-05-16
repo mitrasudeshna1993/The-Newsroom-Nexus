@@ -184,3 +184,86 @@ body {
   color: transparent;
   font-family: 'Archivo Black', sans-serif;
 }
+
+/* WordPress HTML body styling */
+.tnn-wp-body {
+  color: rgba(245, 245, 247, 0.85);
+  font-size: 18px;
+  line-height: 1.7;
+}
+.tnn-wp-body > *:first-child::first-letter {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 64px;
+  line-height: 0.85;
+  float: left;
+  margin-right: 0.75rem;
+  margin-top: 0.25rem;
+  color: var(--tnn-magenta);
+}
+.tnn-wp-body p {
+  margin-bottom: 1.25rem;
+}
+.tnn-wp-body h1, .tnn-wp-body h2 {
+  font-family: 'Archivo Black', sans-serif;
+  color: #fff;
+  line-height: 1.1;
+  margin-top: 3rem;
+  margin-bottom: 1.25rem;
+  font-size: 30px;
+}
+.tnn-wp-body h3, .tnn-wp-body h4 {
+  font-family: 'Archivo Black', sans-serif;
+  color: #fff;
+  line-height: 1.15;
+  margin-top: 2.25rem;
+  margin-bottom: 1rem;
+  font-size: 22px;
+}
+.tnn-wp-body a {
+  color: var(--tnn-magenta-hot);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.tnn-wp-body a:hover { color: var(--tnn-orange); }
+.tnn-wp-body blockquote {
+  border-left: 3px solid var(--tnn-magenta);
+  padding-left: 1.5rem;
+  margin: 2rem 0;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 22px;
+  line-height: 1.25;
+  color: #fff;
+}
+.tnn-wp-body img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 2rem auto;
+  border: 1px solid var(--tnn-line);
+}
+.tnn-wp-body figure { margin: 2rem 0; }
+.tnn-wp-body figcaption {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tnn-muted);
+  margin-top: 0.5rem;
+}
+.tnn-wp-body ul, .tnn-wp-body ol {
+  margin: 1rem 0 1.5rem 1.5rem;
+}
+.tnn-wp-body li { margin-bottom: 0.5rem; }
+.tnn-wp-body code {
+  background: var(--tnn-black-2);
+  color: var(--tnn-magenta-hot);
+  padding: 0.1rem 0.4rem;
+  border: 1px solid var(--tnn-line);
+  font-size: 0.92em;
+}
+.tnn-wp-body hr {
+  border: none;
+  border-top: 1px solid var(--tnn-line);
+  margin: 2.5rem 0;
+}

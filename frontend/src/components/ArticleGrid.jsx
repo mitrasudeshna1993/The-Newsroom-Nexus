@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
-import { ARTICLES, TRENDING } from "@/data/articles";
+import { ARTICLES as DEFAULT_ARTICLES, TRENDING } from "@/data/articles";
 
 const ArticleCard = ({ a, index }) => (
   <article
@@ -117,7 +117,8 @@ const TrendingPanel = () => (
   </aside>
 );
 
-const ArticleGrid = () => {
+const ArticleGrid = ({ articles, source }) => {
+  const list = (articles && articles.length ? articles : DEFAULT_ARTICLES).slice(0, 6);
   return (
     <section
       data-testid="tnn-articles-section"
@@ -152,7 +153,7 @@ const ArticleGrid = () => {
         {/* Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10 lg:gap-14">
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-x-8 gap-y-12">
-            {ARTICLES.map((a, i) => (
+            {list.map((a, i) => (
               <ArticleCard key={a.id} a={a} index={i} />
             ))}
           </div>

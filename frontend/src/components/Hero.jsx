@@ -1,9 +1,14 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Clock } from "lucide-react";
-import { HERO } from "@/data/articles";
+import { HERO as DEFAULT_HERO } from "@/data/articles";
 
-const Hero = () => {
+const Hero = ({ hero }) => {
+  const HERO = hero || DEFAULT_HERO;
+  // Split title so the last word can be highlighted in magenta
+  const titleWords = (HERO.title || "").trim().split(" ");
+  const lastWord = titleWords.pop() || "";
+  const restTitle = titleWords.join(" ");
   return (
     <section
       data-testid="tnn-hero"
@@ -19,26 +24,26 @@ const Hero = () => {
               className="font-mono-kicker text-[10.5px] text-[var(--tnn-magenta)] font-bold mb-4 flex items-center gap-3"
             >
               <span className="h-px w-6 bg-[var(--tnn-magenta)]" />
-              {HERO.kicker}
+              {HERO.kicker || `${HERO.category} · Cover Story`}
             </div>
             <h1
               data-testid="tnn-hero-title"
               className="font-display text-[30px] sm:text-[40px] lg:text-[48px] xl:text-[54px] text-white"
             >
-              The AI Hiring Bubble Is Quietly{" "}
-              <span className="text-[var(--tnn-magenta)]">Breaking.</span>
+              {restTitle}{restTitle && " "}
+              <span className="text-[var(--tnn-magenta)]">{lastWord}</span>
             </h1>
 
             <p
               data-testid="tnn-hero-dek"
               className="mt-5 max-w-[560px] text-[15px] sm:text-[16px] leading-[1.6] text-[var(--tnn-bone)]/75"
             >
-              {HERO.dek}
+              {HERO.dek || HERO.excerpt}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-5">
               <Link
-                to="/article/hero"
+                to={`/article/${HERO.id || "hero"}`}
                 data-testid="tnn-hero-cta"
                 className="tnn-btn group inline-flex items-center gap-2.5 h-11 px-6 rounded-full bg-[var(--tnn-magenta)] hover:bg-[var(--tnn-magenta-hot)] transition-colors text-white font-mono-kicker text-[11.5px] font-bold tracking-[0.14em]"
               >
@@ -68,7 +73,7 @@ const Hero = () => {
             className="relative tnn-reveal"
             style={{ animationDelay: "0.15s" }}
           >
-            <Link to="/article/hero" className="block group">
+            <Link to={`/article/${HERO.id || "hero"}`} className="block group">
               <div className="relative aspect-[4/3] lg:aspect-square w-full max-w-[440px] mx-auto overflow-hidden">
                 {/* Magenta block accent behind image */}
                 <div className="absolute -inset-3 -z-10 bg-gradient-to-br from-[var(--tnn-magenta)]/30 to-transparent blur-2xl" />

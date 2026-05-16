@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, HTTPException
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -6,7 +6,7 @@ import os
 import logging
 from pathlib import Path
 from pydantic import BaseModel, Field, ConfigDict
-from typing import List
+from typing import List, Optional
 import uuid
 from datetime import datetime, timezone
 
@@ -18,6 +18,13 @@ load_dotenv(ROOT_DIR / '.env')
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
+
+# WP integration (must be imported after load_dotenv)
+from wp_client import (
+    fetch_articles,
+    fetch_article_by_slug,
+    wp_health,
+)
 
 # Create the main app without a prefix
 app = FastAPI()
@@ -65,6 +72,28 @@ async def get_status_checks():
             check['timestamp'] = datetime.fromisoformat(check['timestamp'])
     
     return status_checks
+
+
+# ---------- WordPress headless integration ----------
+
+@api_router.get("/wp/health")
+async def wp_health_endpoint():
+    return wp_health()
+
+
+@api_router.get("/articles")
+async def list_articles(category: Optional[str] = None, limit: int = 6):
+    """List articles pulled from WordPress (filtered to Tech + Workplace)."""
+    articles = fetch_articles(limit=limit, category=category)
+    return {"source": "wordpress", "count": len(articles), "articles": articles}
+
+
+@api_router.get("/articles/{slug}")
+async def get_article(slug: str):
+    article = fetch_article_by_slug(slug)
+    if not article:
+        raise HTTPException(status_code=404, detail="Article not found")
+    return article
 
 # Include the router in the main app
 app.include_router(api_router)
