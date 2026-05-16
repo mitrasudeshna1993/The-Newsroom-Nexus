@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --tnn-black: #0a0a0b;
+  --tnn-black-2: #111114;
+  --tnn-ink: #16161a;
+  --tnn-line: #26262d;
+  --tnn-line-soft: #1c1c22;
+  --tnn-magenta: #ee1971;
+  --tnn-magenta-hot: #ff2a86;
+  --tnn-magenta-deep: #b8125a;
+  --tnn-orange: #ff7a18;
+  --tnn-orange-soft: #ff9a3c;
+  --tnn-white: #ffffff;
+  --tnn-bone: #f5f5f7;
+  --tnn-muted: #8a8a93;
+  --tnn-muted-2: #5a5a64;
+}
+
+/* Reset baseline */
+html, body, #root {
+  background: var(--tnn-black);
+  color: var(--tnn-white);
+}
+
+body {
+  font-family: 'Archivo', system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(238, 25, 113, 0.18), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(255, 122, 24, 0.07), transparent 55%),
+    var(--tnn-black);
+  min-height: 100vh;
+}
+
+.font-display {
+  font-family: 'Archivo Black', 'Archivo', sans-serif;
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+}
+
+.font-mono-kicker {
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Marquee */
+@keyframes tnn-marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.tnn-marquee {
+  animation: tnn-marquee 38s linear infinite;
+}
+
+/* Reveal animations */
+@keyframes tnn-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.tnn-reveal {
+  animation: tnn-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Glitch underline */
+.tnn-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+.tnn-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background: var(--tnn-magenta);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.tnn-link:hover {
+  color: var(--tnn-white);
+}
+.tnn-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Subtle grain overlay */
+.tnn-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.6) 1px, transparent 1px),
+    radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px);
+  background-size: 3px 3px, 5px 5px;
+  background-position: 0 0, 1px 2px;
+  mix-blend-mode: overlay;
+}
+
+/* Card hover */
+.tnn-card-img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+}
+.tnn-card:hover .tnn-card-img {
+  transform: scale(1.05);
+  filter: saturate(1.15);
+}
+.tnn-card-title {
+  transition: color 0.25s ease;
+}
+.tnn-card:hover .tnn-card-title {
+  color: var(--tnn-magenta-hot);
+}
+
+/* Pulse dot */
+@keyframes tnn-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(1.45); }
+}
+.tnn-pulse-dot {
+  animation: tnn-pulse 1.6s ease-in-out infinite;
+}
+
+/* Vertical divider stylized */
+.tnn-vline {
+  background: linear-gradient(to bottom, transparent, var(--tnn-line) 15%, var(--tnn-line) 85%, transparent);
+}
+
+/* Hero glow */
+.tnn-hero-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(800px 400px at 75% 50%, rgba(238, 25, 113, 0.35), transparent 60%),
+    radial-gradient(500px 300px at 90% 80%, rgba(255, 122, 24, 0.18), transparent 65%);
+}
+
+/* Selection */
+::selection {
+  background: var(--tnn-magenta);
+  color: #fff;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--tnn-black-2); }
+::-webkit-scrollbar-thumb { background: var(--tnn-line); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--tnn-magenta-deep); }
+
+/* Button shimmer */
+.tnn-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.tnn-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,0.25) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+  z-index: 1;
+}
+.tnn-btn:hover::before {
+  transform: translateX(120%);
+}
+.tnn-btn > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Number outline */
+.tnn-num-outline {
+  -webkit-text-stroke: 1.5px var(--tnn-magenta);
+  color: transparent;
+  font-family: 'Archivo Black', sans-serif;
+}
